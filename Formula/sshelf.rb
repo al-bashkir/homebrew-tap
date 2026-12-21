@@ -7,23 +7,23 @@ class Sshelf < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/al-bashkir/sshelf/releases/download/v0.5.0/sshelf_v0.5.0_darwin_arm64.tar.gz"
-      sha256 "4cec9eeaa18f6847ae916ff924c6c46ad1128d69b5334f5924b6be58de6f2a37"
+      url "https://github.com/al-bashkir/sshelf/releases/download/v0.6.0/sshelf_v0.6.0_darwin_arm64.tar.gz"
+      sha256 "3538bc054ab36da7dab560e2bfbc4f840c108e9c38633d8bc607c7ec7f0f9618"
     end
     on_intel do
-      url "https://github.com/al-bashkir/sshelf/releases/download/v0.5.0/sshelf_v0.5.0_darwin_amd64.tar.gz"
-      sha256 "8544827b044033a289cb0644ce1914675b7f41d6ce19ae7acfd269a40edfedae"
+      url "https://github.com/al-bashkir/sshelf/releases/download/v0.6.0/sshelf_v0.6.0_darwin_amd64.tar.gz"
+      sha256 "97435882fe987cde4044224d930109976fd927d256dafb6c822645b71f2583bd"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/al-bashkir/sshelf/releases/download/v0.5.0/sshelf_v0.5.0_linux_arm64.tar.gz"
-      sha256 "4f1a38059b62fa2a565702e910e757e5ae86c5cf14992862d417f27782aa2b36"
+      url "https://github.com/al-bashkir/sshelf/releases/download/v0.6.0/sshelf_v0.6.0_linux_arm64.tar.gz"
+      sha256 "2b0da4f68c0bfe6760dae604cd641e7c5f4d5abd6b1fd45191a56bb98092d618"
     end
     on_intel do
-      url "https://github.com/al-bashkir/sshelf/releases/download/v0.5.0/sshelf_v0.5.0_linux_amd64.tar.gz"
-      sha256 "271ae07f12253a98b29ee4070068713799f842481aa972cf942af03b05f95963"
+      url "https://github.com/al-bashkir/sshelf/releases/download/v0.6.0/sshelf_v0.6.0_linux_amd64.tar.gz"
+      sha256 "f0d84ad778c3d817bc73742f82f68a7de7363175f23668e5a27fec020b9f9303"
     end
   end
 
