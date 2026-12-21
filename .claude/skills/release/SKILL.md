@@ -1,11 +1,11 @@
 ---
 name: release
-description: Bump al-bashkir/homebrew-tools formulae (envio, sshelf, kubegonfig, pulp-tui, rustow, duckpond, re-tmux) when upstream publishes new releases. Detects new versions via GitHub Releases API, fetches per-platform assets (tarballs or bare binaries), recomputes SHA256s, edits formulae (including envio macOS-Intel auto-promotion), lints with brew style + audit, opens a single combined PR, watches CI and squash-merges it when green. Trigger when user wants to release new upstream versions of envio, sshelf, kubegonfig, pulp-tui, rustow, duckpond, or re-tmux into the Homebrew tap.
+description: Bump al-bashkir/homebrew-tap formulae (envio, sshelf, kubegonfig, pulp-tui, rustow, duckpond, re-tmux) when upstream publishes new releases. Detects new versions via GitHub Releases API, fetches per-platform assets (tarballs or bare binaries), recomputes SHA256s, edits formulae (including envio macOS-Intel auto-promotion), lints with brew style + audit, opens a single combined PR, watches CI and squash-merges it when green. Trigger when user wants to release new upstream versions of envio, sshelf, kubegonfig, pulp-tui, rustow, duckpond, or re-tmux into the Homebrew tap.
 ---
 
 # release
 
-Procedure to bump one or more formulae in `al-bashkir/homebrew-tools` to match the latest upstream GitHub Release.
+Procedure to bump one or more formulae in `al-bashkir/homebrew-tap` to match the latest upstream GitHub Release.
 
 ## Inputs
 
@@ -34,7 +34,7 @@ Procedure to bump one or more formulae in `al-bashkir/homebrew-tools` to match t
 
 ## Preflight guards
 
-Run each check from the homebrew-tools working tree. Each check that fails MUST abort the procedure with a one-line diagnostic and non-zero exit. Do not proceed past any failure.
+Run each check from the homebrew-tap working tree. Each check that fails MUST abort the procedure with a one-line diagnostic and non-zero exit. Do not proceed past any failure.
 
 ```bash
 set -euo pipefail
@@ -42,8 +42,8 @@ set -euo pipefail
 # 1. Working dir is the tap repo
 remote_url=$(git remote get-url origin 2>/dev/null || true)
 case "$remote_url" in
-  *al-bashkir/homebrew-tools|*al-bashkir/homebrew-tools.git) : ;;
-  *) echo "ERROR: not in al-bashkir/homebrew-tools repo (origin=$remote_url)"; exit 1 ;;
+  *al-bashkir/homebrew-tap|*al-bashkir/homebrew-tap.git) : ;;
+  *) echo "ERROR: not in al-bashkir/homebrew-tap repo (origin=$remote_url)"; exit 1 ;;
 esac
 
 # 2. On main branch
@@ -483,8 +483,8 @@ for f in "${to_bump[@]}"; do
     lint_failed=1
     break
   fi
-  echo ">>> brew audit --strict --new al-bashkir/tools/$f"
-  if ! brew audit --strict --new "al-bashkir/tools/$f"; then
+  echo ">>> brew audit --strict --new al-bashkir/tap/$f"
+  if ! brew audit --strict --new "al-bashkir/tap/$f"; then
     echo "ERROR: brew audit failed for $f"
     lint_failed=1
     break
@@ -595,7 +595,7 @@ body_file=$(mktemp)
   echo
   echo "- [ ] \`brew test-bot\` green on \`macos-26\`"
   echo "- [ ] \`brew test-bot\` green on \`ubuntu-latest\`"
-  echo "- [ ] \`brew install al-bashkir/tools/<formula>\` succeeds locally on at least one platform"
+  echo "- [ ] \`brew install al-bashkir/tap/<formula>\` succeeds locally on at least one platform"
 } > "$body_file"
 
 pr_url=$(gh pr create --title "$commit_msg" --body-file "$body_file")

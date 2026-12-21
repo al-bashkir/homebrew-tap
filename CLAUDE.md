@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository purpose
 
-Standard Homebrew third-party tap (`al-bashkir/tools`) shipping seven prebuilt-binary formulae for upstream projects also owned by the same GitHub user:
+Standard Homebrew third-party tap (`al-bashkir/tap`) shipping seven prebuilt-binary formulae for upstream projects also owned by the same GitHub user:
 
 - `Formula/envio.rb` — Rust CLI from `al-bashkir/envio`. Per-platform tarballs pulled from the upstream `CICD.yml` release assets.
 - `Formula/sshelf.rb` — Go TUI from `al-bashkir/sshelf`. Per-platform tarballs pulled from the upstream `release.yml` release assets.
@@ -14,7 +14,7 @@ Standard Homebrew third-party tap (`al-bashkir/tools`) shipping seven prebuilt-b
 - `Formula/duckpond.rb` — Rust encrypted env-var profile tool from `al-bashkir/duckpond`. Three tarballs (macOS arm64, Linux arm64 + x86_64 musl); see "duckpond specifics".
 - `Formula/re-tmux.rb` — Rust port of tmux from `al-bashkir/re-tmux`; the binary is `retmux`. Three tarballs (macOS arm64, Linux arm64 + x86_64 glibc); see "re-tmux specifics".
 
-Users install with `brew install al-bashkir/tools/<formula>`. **No Homebrew bottles, no `brew pr-pull`.** The prebuilt binary downloaded from the upstream release IS the precompiled artifact.
+Users install with `brew install al-bashkir/tap/<formula>`. **No Homebrew bottles, no `brew pr-pull`.** The prebuilt binary downloaded from the upstream release IS the precompiled artifact.
 
 ## Common commands
 
@@ -23,10 +23,10 @@ All commands assume Homebrew (Linuxbrew on Linux) is installed and the working d
 ### One-time local tap setup (for iterating on formulae)
 
 ```bash
-TAP_PATH="$(brew --repository)/Library/Taps/al-bashkir/homebrew-tools"
+TAP_PATH="$(brew --repository)/Library/Taps/al-bashkir/homebrew-tap"
 mkdir -p "$(dirname "$TAP_PATH")"
 ln -sfn "$PWD" "$TAP_PATH"
-brew tap | grep al-bashkir/tools  # verify
+brew tap | grep al-bashkir/tap  # verify
 ```
 
 If a real clone already sits at `$TAP_PATH`, remove it first (`rm -rf "$TAP_PATH"`); `ln -sfn` will not replace a real directory.
@@ -36,9 +36,9 @@ If a real clone already sits at `$TAP_PATH`, remove it first (`rm -rf "$TAP_PATH
 ```bash
 brew style Formula/envio.rb
 brew style Formula/sshelf.rb
-brew audit --strict --new al-bashkir/tools/envio       # use the tap-resolved name, not a path
-brew audit --strict --new al-bashkir/tools/sshelf
-brew test-bot --only-tap-syntax --tap=al-bashkir/tools  # full sweep CI runs
+brew audit --strict --new al-bashkir/tap/envio       # use the tap-resolved name, not a path
+brew audit --strict --new al-bashkir/tap/sshelf
+brew test-bot --only-tap-syntax --tap=al-bashkir/tap  # full sweep CI runs
 ```
 
 `brew audit` does not accept file paths in recent brew (`>= ~5.x`); pass the `<tap>/<formula>` name instead.
@@ -54,9 +54,9 @@ After that brew uses the freshly installed portable ruby and `brew style` return
 ### Install + run formula tests locally
 
 ```bash
-brew install al-bashkir/tools/envio
-brew test al-bashkir/tools/envio
-brew linkage --test al-bashkir/tools/envio   # see "envio linkage caveat" below
+brew install al-bashkir/tap/envio
+brew test al-bashkir/tap/envio
+brew linkage --test al-bashkir/tap/envio   # see "envio linkage caveat" below
 brew uninstall envio
 ```
 
@@ -149,7 +149,7 @@ end
   - Fedora/RHEL: `dnf install gpgme libgpg-error`
   - Arch: `pacman -S gpgme libgpg-error`
 
-This means `brew linkage --test al-bashkir/tools/envio` on Linux always reports "Unwanted system libraries" for the two GPG libs. **This is expected and known**, and `brew test-bot` does not promote the warning to a failure for non-bottled, non-new formulae (`test_bot/formulae.rb` sets `ignore_failures = !new_formula && !bottled_on_current_version`). The PR check stays green; the warning is informational.
+This means `brew linkage --test al-bashkir/tap/envio` on Linux always reports "Unwanted system libraries" for the two GPG libs. **This is expected and known**, and `brew test-bot` does not promote the warning to a failure for non-bottled, non-new formulae (`test_bot/formulae.rb` sets `ignore_failures = !new_formula && !bottled_on_current_version`). The PR check stays green; the warning is informational.
 
 `pkgconf` and `rust` are **not** build deps anymore — prebuilt binaries do not need a Rust toolchain at install time.
 
@@ -226,4 +226,4 @@ This means `brew linkage --test al-bashkir/tools/envio` on Linux always reports 
 
 Do **not** write spec or plan markdown files inside this repo. `brew style --tap` runs RuboCop with `rubocop-md` against every `*.md` file in the tap and tap-level `.rubocop.yml` excludes are ignored because brew passes file lists explicitly. Even one `.md` under `docs/` breaks `brew test-bot --only-tap-syntax`.
 
-Use `~/.claude/projects/-home-bashkir-Projects-GITHUB-al-bashkir-homebrew-tools/specs/` and `.../plans/` instead — outside the tap working tree.
+Use `~/.claude/projects/-home-bashkir-Projects-GITHUB-al-bashkir-homebrew-tap/specs/` and `.../plans/` instead — outside the tap working tree.
