@@ -236,7 +236,7 @@ pulp-tui, rustow, duckpond and re-tmux have the same release shape, so one loop 
 - pulp-tui, rustow, duckpond: `<f>-v<X>-{aarch64-apple-darwin,aarch64-unknown-linux-musl,x86_64-unknown-linux-musl}.tar.gz`
 - re-tmux: `retmux-v<X>-{aarch64-macos,aarch64-linux,x86_64-linux}.tar.gz` (the binary is `retmux`, not the formula name)
 
-SHA256s come from the GitHub asset `digest` field, same as kubegonfig. The rustow tarballs also hold `completions/`; their paths carry no version, so they need no edit.
+SHA256s come from the GitHub asset `digest` field, same as kubegonfig. The rustow and re-tmux tarballs also hold `completions/`, which the formulae install; their paths carry no version, so they need no edit.
 
 Each formula has one stub block (`on_macos > on_intel`) gated by `depends_on arch: :arm64`. If upstream starts shipping any other tarball (new target), **stop and tell the user** — the stub promotion is not automated.
 
