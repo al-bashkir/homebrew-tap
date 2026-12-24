@@ -11,23 +11,23 @@ class ReTmux < Formula
     depends_on arch: :arm64
 
     on_arm do
-      url "https://github.com/al-bashkir/re-tmux/releases/download/v0.5.1/retmux-v0.5.1-aarch64-macos.tar.gz"
-      sha256 "31d318f217204dd6fdac5de17223ee54c66f84925d2db717e90ccf5b290d3163"
+      url "https://github.com/al-bashkir/re-tmux/releases/download/v0.5.2/retmux-v0.5.2-aarch64-macos.tar.gz"
+      sha256 "db0b352f535bda50ccf7633d9a555f2694bff8d97fde91202e69c2e6b44700fb"
     end
     on_intel do
-      url "https://github.com/al-bashkir/re-tmux/releases/download/v0.5.1/retmux-v0.5.1-aarch64-macos.tar.gz"
-      sha256 "31d318f217204dd6fdac5de17223ee54c66f84925d2db717e90ccf5b290d3163"
+      url "https://github.com/al-bashkir/re-tmux/releases/download/v0.5.2/retmux-v0.5.2-aarch64-macos.tar.gz"
+      sha256 "db0b352f535bda50ccf7633d9a555f2694bff8d97fde91202e69c2e6b44700fb"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/al-bashkir/re-tmux/releases/download/v0.5.1/retmux-v0.5.1-aarch64-linux.tar.gz"
-      sha256 "078b8b9c68c72a35d2517bbaffa9ea50129ce9efb5dfa08239641f23c028c06b"
+      url "https://github.com/al-bashkir/re-tmux/releases/download/v0.5.2/retmux-v0.5.2-aarch64-linux.tar.gz"
+      sha256 "2fb1a69c3ca47b769b92cfe5c222b355e2510f189732ce235e6e772c9d539838"
     end
     on_intel do
-      url "https://github.com/al-bashkir/re-tmux/releases/download/v0.5.1/retmux-v0.5.1-x86_64-linux.tar.gz"
-      sha256 "b1d80cdd521c228454d51dee7ea3cebe794452bf39782501a24bd41dcfeb8043"
+      url "https://github.com/al-bashkir/re-tmux/releases/download/v0.5.2/retmux-v0.5.2-x86_64-linux.tar.gz"
+      sha256 "55454984f1570c58add2b37414acf36a2078a07a610683105a56e36695b4a237"
     end
   end
 
